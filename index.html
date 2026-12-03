@@ -1383,7 +1383,8 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
 <script>
 (function () {
   "use strict";
-  var PI = Math.PI, GAP = 0.5, PLATE = 0xF3F2EE, SURCHARGE = 0.25;
+  var PI = Math.PI, GAP = 0.6, PLATE = 0xF3F2EE, SURCHARGE = 0.25;   /* GAP: Fuge im 3D bewusst kräftiger dargestellt; seit 03.12.2026 0,6 (neue Fliese: Fuge 1,8 mm statt 1,5 mm) */
+  var VS_RADIUS = 1.8;   /* Viertelstab: Breite 2,5 cm, Außenradius 1,8 cm (03.12.2026, laut Maßzeichnung, mit Muster prüfen) */
 
   /* Fugen: Standard-Fugenmörtel, 27 Farben, ohne Aufpreis (Hersteller und Nummern intern: projektwissen/09).
      Sonderfarben = Reaktionsharz-Sondermischung. Sonderfarben, Aufpreis und Lieferzeit sind PLATZHALTER. */
@@ -2030,6 +2031,24 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
     }
     // Hilfsfunktionen: Viertelzylinder (Achse y, Quadrant +x/+z) und Kugelachtel (Oktant -x/+y/+z)
     function qcyl(r, len) { return new THREE.CylinderGeometry(r, r, len, 10, 1, true, 0, PI / 2); }
+    /* Formstück-Profil (03.12.2026): Viertelstab 2,5 cm breit, außen Radius 1,8 cm (p.rr), dazu schmale gerade Ränder. Abgerundeter Quader statt Viertelzylinder. */
+    var RR = Math.min(p.rr || VS_RADIUS, R), HID = new THREE.MeshBasicMaterial({ visible: false });
+    function rEdge(len, Rr, rad, mat, tx, tz) {   /* Achse y, Quadrant +x/+z, Außenflächen bei x = Rr und z = Rr; tx/tz = Fuge am Treffpunkt (Wandregal) */
+      tx = tx || 0; tz = tz || 0;
+      var geo = new THREE.BoxGeometry(Rr - tx, len, Rr - tz, 8, 1, 8); geo.translate(tx + (Rr - tx) / 2, 0, tz + (Rr - tz) / 2);
+      var o = Rr - rad, ps = geo.attributes.position, nm = geo.attributes.normal;
+      for (var j = 0; j < ps.count; j++) { var vx = ps.getX(j), vz = ps.getZ(j), cx = Math.min(vx, o), cz = Math.min(vz, o), dx = vx - cx, dz = vz - cz, d = Math.sqrt(dx * dx + dz * dz);
+        if (d > 1e-6) { ps.setXYZ(j, cx + dx / d * rad, ps.getY(j), cz + dz / d * rad); nm.setXYZ(j, dx / d, 0, dz / d); } }
+      var mesh = new THREE.Mesh(geo, [mat, HID, HID, HID, mat, HID]); mesh.castShadow = true; return mesh;
+    }
+    function rCorner(Rr, rad, mat, ty) {   /* Eckkalotte, Oktant -x/+y/+z */
+      ty = ty || 0;
+      var geo = new THREE.BoxGeometry(Rr, Rr - ty, Rr, 8, 8, 8); geo.translate(-Rr / 2, ty + (Rr - ty) / 2, Rr / 2);
+      var o = Rr - rad, ps = geo.attributes.position, nm = geo.attributes.normal;
+      for (var j = 0; j < ps.count; j++) { var vx = ps.getX(j), vy = ps.getY(j), vz = ps.getZ(j), cx = Math.max(vx, -o), cy = Math.min(vy, o), cz = Math.min(vz, o), dx = vx - cx, dy = vy - cy, dz = vz - cz, d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+        if (d > 1e-6) { ps.setXYZ(j, cx + dx / d * rad, cy + dy / d * rad, cz + dz / d * rad); nm.setXYZ(j, dx / d, dy / d, dz / d); } }
+      var mesh = new THREE.Mesh(geo, [HID, mat, mat, HID, mat, HID]); mesh.castShadow = true; return mesh;
+    }
     /* nh = 0 (z. B. Wandregal): oberer und unterer Viertelstab treffen sich vorne → dort Fuge (Florian 12.11.2026) */
     var dq = p.nh === 0 ? (gp / 2) / R : 0;
     function qcylX(len) { return new THREE.CylinderGeometry(R, R, len, 10, 1, true, dq, PI / 2 - dq); }   /* Kanten entlang x: Fugenseite bei theta = 0 */
@@ -2041,29 +2060,29 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
     cs.forEach(function (c, ci) {
       if (fh <= 0) return;
       var h = holder(x0 + c[0], 0, z0 + c[1], c[2], 1, c[3]);
-      var bk = new THREE.Mesh(qcyl(R - 0.12, fh), groutMat); bk.position.y = y0 + R + fh / 2; h.add(bk);
+      var bk = rEdge(fh, R - 0.12, RR - 0.12, groutMat); bk.castShadow = false; bk.position.y = y0 + R + fh / 2; h.add(bk);
       for (k = 0; k < p.nh; k++) {
-        var m = new THREE.Mesh(qcyl(R, M - gp), solid(edgeColor(ci * 50 + k, (y0 + R + (k + 0.5) * M) / H)));
-        m.position.y = y0 + R + k * M + M / 2; m.castShadow = true; h.add(m);
+        var m = rEdge(M - gp, R, RR, solid(edgeColor(ci * 50 + k, (y0 + R + (k + 0.5) * M) / H)));
+        m.position.y = y0 + R + k * M + M / 2; h.add(m);
       }
     });
     // waagrechte Kanten oben (sy=+1) und unten (sy=-1)
     [[yt - R, 1], [y0 + R, -1]].forEach(function (lv, li) {
       (p.wall ? [[D - R, 1]] : [[R, -1], [D - R, 1]]).forEach(function (e, ei) {          // entlang x: Achse x, Quadrant (y, z)
         var h = holder(0, lv[0], z0 + e[0], 1, -lv[1], e[1], 0, -PI / 2);
-        var bk = new THREE.Mesh(qcyl(R - 0.12, fw), groutMat); bk.position.y = x0 + R + fw / 2; h.add(bk);
-        for (i = 0; i < p.nx; i++) { var m = new THREE.Mesh(qcylX(M - gp), solid(edgeColor(100 + li * 40 + ei * 20 + i, li ? 0 : 1, !li))); m.position.y = x0 + R + i * M + M / 2; m.castShadow = true; h.add(m); }
+        var bk = rEdge(fw, R - 0.12, RR - 0.12, groutMat); bk.castShadow = false; bk.position.y = x0 + R + fw / 2; h.add(bk);
+        for (i = 0; i < p.nx; i++) { var m = rEdge(M - gp, R, RR, solid(edgeColor(100 + li * 40 + ei * 20 + i, li ? 0 : 1, !li)), dq ? gp / 2 : 0, 0); m.position.y = x0 + R + i * M + M / 2; h.add(m); }
       });
       [[R, -1], [W - R, 1]].forEach(function (e, ei) {          // entlang z: Achse z, Quadrant (x, y)
         var h = holder(x0 + e[0], lv[0], 0, e[1], -lv[1], 1, PI / 2, 0);
-        var bk = new THREE.Mesh(qcyl(R - 0.12, fd), groutMat); bk.position.y = z0 + b0 + fd / 2; h.add(bk);
-        for (i = 0; i < p.nz; i++) { var m = new THREE.Mesh(qcylZ(M - gp), solid(edgeColor(200 + li * 40 + ei * 20 + i, li ? 0 : 1, !li))); m.position.y = z0 + b0 + i * M + M / 2; m.castShadow = true; h.add(m); }
+        var bk = rEdge(fd, R - 0.12, RR - 0.12, groutMat); bk.castShadow = false; bk.position.y = z0 + b0 + fd / 2; h.add(bk);
+        for (i = 0; i < p.nz; i++) { var m = rEdge(M - gp, R, RR, solid(edgeColor(200 + li * 40 + ei * 20 + i, li ? 0 : 1, !li)), 0, dq ? gp / 2 : 0); m.position.y = z0 + b0 + i * M + M / 2; h.add(m); }
       });
       // Kugelecken
       cs.forEach(function (c, ci) {
         var h = holder(x0 + c[0], lv[0], z0 + c[1], -c[2], lv[1], c[3]);
-        var m = new THREE.Mesh(new THREE.SphereGeometry(R, 10, 6, 0, PI / 2, 0, PI / 2 - dq), solid(edgeColor(300 + li * 10 + ci, li ? 0 : 1, !li)));
-        m.castShadow = true; h.add(m);
+        var m = rCorner(R, RR, solid(edgeColor(300 + li * 10 + ci, li ? 0 : 1, !li)), dq ? gp / 2 : 0);
+        h.add(m);
       });
     });
     // Füße
