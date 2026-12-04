@@ -1409,7 +1409,7 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
 <script>
 (function () {
   "use strict";
-  var STUDIO_FARBEN = false;   /* Studio-Bilder je Farbwelt: aus, bis die Renderings in den neuen Farben fertig sind (04.12.2026) */
+  var STUDIO_FARBEN = true;   /* Studio-Bilder je Farbwelt (seit 04.12.2026 in den neuen Farben) */
   var STARTFILM = false;   /* Startfilm aus, bis er in den neuen Farben neu gerendert ist (04.12.2026) */
   var SCHAUFENSTER = true;   /* Weihnachten 2026: Seite online ohne Preise und ohne Kauf (Florian 04.12.2026). Zum Verkaufsstart auf false. */
   var PI = Math.PI, GAP = 0.6, PLATE = 0xF3F2EE, SURCHARGE = 0.25;   /* GAP: Fuge im 3D bewusst kräftiger dargestellt; seit 03.12.2026 0,6 (neue Fliese: Fuge 1,8 mm statt 1,5 mm) */
@@ -1779,7 +1779,8 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
   ];
   /* Ausgeblendet (Florian, 11.11.2026): Trommel, Welle, Kapsel – mit flachen Fliesen + Viertelstab nicht baubar. Formen bleiben in F, Stücke erscheinen nicht im Shop. */
   PRODUCTS = PRODUCTS.filter(function (p) { return !p.hidden; });
-  if (!STUDIO_FARBEN) PRODUCTS.forEach(function (p) { p.studio = null; });   /* bis die Studio-Bilder in den neuen Farben fertig sind: 3D-Bilder */
+  if (!STUDIO_FARBEN) PRODUCTS.forEach(function (p) { p.studio = null; });
+  else PRODUCTS.forEach(function (p) { if (p.studio) p.studio = p.studio.replace(".jpg", ".jpg?v=2"); });   /* neue Farben: Browser-Zwischenspeicher umgehen (gilt auch für die Farb-Varianten <stück>-<farbe>.jpg) */   /* bis die Studio-Bilder in den neuen Farben fertig sind: 3D-Bilder */
   PRODUCTS.forEach(function (p) { if (p.studio) document.querySelectorAll('img[data-pid="' + p.id + '"]').forEach(function (im) { im.src = p.studio; }); });   /* Studio-Bilder sofort, nicht erst nach der 3D-Berechnung */
   /* Kollektionen (Entwurf 11.11.2026). Produkte ohne coll gehören zu „raster“. */
   var COLLS = {
