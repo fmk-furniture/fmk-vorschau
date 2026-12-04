@@ -3,7 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* ===== Schaufenster Weihnachten 2026: Gründer-Edition, Preise aus (04.12.2026) ===== */
+.gruender { background: #fff; }
+.gr-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); align-items: center; }
+.gr-kick { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.gr-text h2 { margin: 0 0 14px; }
+.gr-text p { max-width: 52ch; }
+.gr-pic { position: relative; }
+.gr-pic img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r, 4px); display: block; background: #e9e6df; }
+.gr-badge { position: absolute; left: 16px; bottom: 16px; background: linear-gradient(135deg, #d9bf7a, #b8994f); color: #2a2210; font-size: 13px; font-weight: 500; letter-spacing: .04em; padding: 6px 12px; border-radius: 3px; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+@media (max-width: 760px) { .gr-in { grid-template-columns: 1fr; } .gr-pic { order: -1; } }
+html.schaufenster .nav-preise, html.schaufenster .nur-verkauf, html.schaufenster #sum-row { display: none; }
+</style>
 </head>
 <body>
 <title>FMK Furniture by FVG</title>
@@ -753,7 +765,7 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
     <nav class="nav">
       <a href="#kollektion">Kollektion</a>
       <a href="#/konfigurator">Konfigurator</a>
-      <a href="#/preise">Preise</a>
+      <a href="#/preise" class="nav-preise">Preise</a>
       <a href="#/projekte">Für Gewerbe</a>
       <a href="#/material">Materialien</a>
       <a href="#/ueber">Über FMK</a>
@@ -792,6 +804,20 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
       </div>
     </div>
   </div>
+
+  <!-- Gründer-Edition als Ankündigung (Schaufenster Weihnachten 2026, Florian 04.12.2026); Vorverkauf ab Januar, ohne Preise -->
+  <section class="sec gut gruender" id="gruender">
+    <div class="max gr-in">
+      <div class="gr-text">
+        <p class="gr-kick">1977 – 2027 · 50 Jahre FVG</p>
+        <h2>Gründer-Edition „77“.</h2>
+        <p>Zum Jubiläum bauen wir den Cubo in beiden Linien als nummerierte Edition: je 77 Stück Cubo 30 Taglio und Cubo 35 Tondo, jedes mit Messing-Plakette. Die Nummer 01 jeder Linie bleibt bei uns in Konstanz.</p>
+        <p><b>Vorverkauf ab Januar 2027.</b> Merk dich jetzt vor, dann melden wir uns zuerst bei dir – mit Farbe, Preis und Termin.</p>
+        <div class="hero-ctas"><button class="cta" type="button" id="gr-ask">Jetzt vormerken</button><a class="cta ghost" href="#/moebel/cubo-30">Cubo ansehen</a></div>
+      </div>
+      <div class="gr-pic"><img src="bilder/raum/tondo201.jpg" alt="Cubo aus Fliesen als Beistelltisch mit Büchern" loading="lazy"><span class="gr-badge">Nr. 02/77</span></div>
+    </div>
+  </section>
 
   <section class="sec gut band">
     <div class="max" style="display:grid;gap:28px">
@@ -1133,7 +1159,7 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
         <li><b>Anfrage</b><span>Du stellst dir dein Stück zusammen und schickst uns die Anfrage mit PLZ.</span></li>
         <li><b>Angebot</b><span>Innerhalb von zwei Werktagen, mit Möbel, Lieferweg und Versandkosten.</span></li>
         <li><b>Anzahlung</b><span>Mit deiner Zusage und der Anzahlung beginnt die Fertigung.</span></li>
-        <li><b>Fertigung</b><span>Lagerstücke (Kuben und Wandregale in Salvia, Kontrast und Aloe) gehen sofort raus. Alles andere rund 6 bis 8 Wochen, bei bunten Sonderfugen etwas länger.</span></li>
+        <li><b>Fertigung</b><span>Kleine Stücke in den Lagerfarben wollen wir künftig vorrätig halten. Alles andere rund 6 bis 8 Wochen, bei bunten Sonderfugen etwas länger.</span></li>
         <li><b>Lieferung</b><span>Wir melden uns, wenn dein Stück fertig ist, und stimmen den Termin mit dir ab.</span></li>
       </ol>
     </div>
@@ -1185,12 +1211,12 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
       </div>
       <div class="faq-group"><h2>Bestellung &amp; Preise</h2>
         <details><summary>Wie bestelle ich?</summary><div>Stell dir ein Stück zusammen und schick uns eine Anfrage. Du bekommst innerhalb von zwei Werktagen ein Angebot. Mit deiner Zusage und einer Anzahlung beginnen wir mit der Fertigung.</div></details>
-        <details><summary>Was kosten eigene Farben und Muster?</summary><div>Die 8 Farbwelten gibt es zum Grundpreis. Eigene Farben oder ein Muster kosten einheitlich 25 % mehr, egal wie viel du änderst. Bunte Fugen aus Reaktionsharz kosten pauschal 250 € je Stück extra.</div></details>
+        <details class="nur-verkauf"><summary>Was kosten eigene Farben und Muster?</summary><div>Die 8 Farbwelten gibt es zum Grundpreis. Eigene Farben oder ein Muster kosten einheitlich 25 % mehr, egal wie viel du änderst. Bunte Fugen aus Reaktionsharz kosten pauschal 250 € je Stück extra.</div></details>
         <details><summary>Geht es auch in anderen Maßen?</summary><div>Ja. Wir bauen auf dem 10-cm-Raster der Fliese, Sondermaße und ganz eigene Ideen sind als Sonderanfertigung möglich.</div></details>
         <details><summary>Kann ich Fliesenmuster bekommen?</summary><div>Ja, mit der <a href="#/muster">Musterbox</a>: bis zu fünf Fliesen deiner Wahl und eine Fugenprobe für 15 € inkl. Versand. Beim Kauf eines Möbels rechnen wir die 15 € an.</div></details>
       </div>
       <div class="faq-group"><h2>Lieferung &amp; Montage</h2>
-        <details><summary>Wie lange dauert es?</summary><div>Kuben und Wandregale in den Lagerfarben Salvia, Kontrast und Aloe haben wir vorrätig, sie gehen innerhalb weniger Tage raus. Alles andere fertigen wir für dich: derzeit rund 6 bis 8 Wochen nach Anzahlung, bei bunten Sonderfugen etwa 1 bis 2 Wochen mehr.</div></details>
+        <details><summary>Wie lange dauert es?</summary><div>Kuben und Wandregale in den Lagerfarben wollen wir künftig vorrätig halten, sie gehen dann innerhalb weniger Tage raus. Alles andere fertigen wir für dich: derzeit rund 6 bis 8 Wochen nach Anzahlung, bei bunten Sonderfugen etwa 1 bis 2 Wochen mehr.</div></details>
         <details><summary>Wie wird geliefert?</summary><div>Kleine Stücke wie der Kubus kommen als Paket. Größere Stücke liefern wir per Spedition oder, am Bodensee und in der Region, selbst und stellen sie auf. Große Objekte wie Tresen montieren wir vor Ort. <a href="#/versand">Alles zu Versand &amp; Lieferung</a></div></details>
         <details><summary>Kann ich die Möbel vorher ansehen?</summary><div>Gern, in unserer Ausstellung in Konstanz, nach Vereinbarung. <a href="#/ueber">Mehr über uns</a></div></details>
       </div>
@@ -1276,7 +1302,7 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
     </div>
 
     <div class="ab-sec">
-      <div class="ab-head"><h2>Fugen</h2><p>Standard ist ein flexibler Fugenmörtel aus dem Profibereich in 27 Farben, ohne Aufpreis. Für bunte Fugen, etwa Gelb, Rot oder Blau, mischen wir Reaktionsharz in deiner Wunschfarbe an. Das ist aufwendiger und kostet pauschal 250 € je Stück extra.</p></div>
+      <div class="ab-head"><h2>Fugen</h2><p>Standard ist ein flexibler Fugenmörtel aus dem Profibereich in 27 Farben, ohne Aufpreis. Für bunte Fugen, etwa Gelb, Rot oder Blau, mischen wir Reaktionsharz in deiner Wunschfarbe an. <span class="nur-verkauf">Das ist aufwendiger und kostet pauschal 250 € je Stück extra.</span></p></div>
       <div class="mat-grid small" id="mat-grout"></div>
       <div class="mat-sonder"><span>Bunte Sonderfugen (Beispiele):</span><div class="mat-dots" id="mat-sonder"></div></div>
     </div>
@@ -1383,6 +1409,7 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
 <script>
 (function () {
   "use strict";
+  var SCHAUFENSTER = true;   /* Weihnachten 2026: Seite online ohne Preise und ohne Kauf (Florian 04.12.2026). Zum Verkaufsstart auf false. */
   var PI = Math.PI, GAP = 0.6, PLATE = 0xF3F2EE, SURCHARGE = 0.25;   /* GAP: Fuge im 3D bewusst kräftiger dargestellt; seit 03.12.2026 0,6 (neue Fliese: Fuge 1,8 mm statt 1,5 mm) */
   var VS_RADIUS = 1.8;   /* Viertelstab: Breite 2,5 cm, Außenradius 1,8 cm (03.12.2026, laut Maßzeichnung, mit Muster prüfen) */
 
@@ -2240,7 +2267,7 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
   PRODUCTS.forEach(function (p) {
     var el = document.createElement("article"); el.className = "prod";
     el.innerHTML = '<button class="prod-pic" type="button" aria-label="' + p.name + ' ansehen"><img alt="' + p.kind + " " + p.name + ' aus Fliesen" width="960" height="720"><img class="edge" alt="" aria-hidden="true" width="960" height="720"></button>' +
-      '<div class="prod-row"><h4>' + p.name + '</h4><span class="price">' + (onRequest(p) ? "auf Anfrage" : "ab " + eur(minBase(p))) + "</span></div>" +
+      '<div class="prod-row"><h4>' + p.name + '</h4><span class="price">' + (onRequest(p) ? (SCHAUFENSTER ? "Preis folgt" : "auf Anfrage") : "ab " + eur(minBase(p))) + "</span></div>" +
       '<p class="kind">' + (p.coll === "atelier" ? '<span class="ctag">' + COLLS[p.coll].name + '</span> ' : "") + p.kind + " · " + (p.sizes ? p.sizes.map(function (z) { return z.label.replace(" cm", ""); }).join(" / ") + " cm" : F[p.form].dims) + "</p>" +
       '<div class="chips"></div>';
     var card = { p: p, el: el, img: el.querySelector("img"), edge: el.querySelector("img.edge"), current: p.show, chips: [], cache: {}, edgeCache: {}, photo: !!p.photos };
@@ -2359,7 +2386,7 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
     var vo = $("v-opts"); vo.hidden = !activeProduct.options; vo.innerHTML = "";
     (activeProduct.options || []).forEach(function (o) {
       var l = document.createElement("label"); l.className = "v-opt";
-      l.innerHTML = '<input type="checkbox"' + (state.opts && state.opts[o.id] ? " checked" : "") + '><span>' + optLabel(o, state.form) + '</span><b>+ ' + eur(optPrice(o, state.form)) + '</b>';
+      l.innerHTML = '<input type="checkbox"' + (state.opts && state.opts[o.id] ? " checked" : "") + '><span>' + optLabel(o, state.form) + '</span><b>' + (SCHAUFENSTER ? '' : '+ ' + eur(optPrice(o, state.form))) + '</b>';
       l.querySelector("input").addEventListener("change", function (e) {
         state.opts = state.opts || {}; state.opts[o.id] = e.target.checked;
         if (/^schublade/.test(o.id)) {
@@ -2394,10 +2421,10 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
     $("v-price").textContent = priceTxt(currentPrice());
     $("v-tier").textContent = (m ? "Farbwelt" : (state.pattern === "uni" ? "Eigene Auswahl" : "Muster")) + (fugeExtra() ? " + Sonderfuge" : "");
     $("v-tier").dataset.k = m ? "1" : "0";
-    $("v-note").textContent = onRequest(activeProduct) ? "Einzelstück aus der Werkstatt: Wir machen dir ein Angebot." : (m ? "Grundpreis in dieser Farbwelt." : "Grundpreis " + eur(baseOf(activeProduct, state)) + " plus 25 %, egal wie viel du änderst.") + (onRequest(activeProduct) ? "" :
+    $("v-note").textContent = SCHAUFENSTER ? "Preise folgen im Januar, sobald die ersten Stücke gebaut sind. Eine Anfrage kannst du schon jetzt schicken." : onRequest(activeProduct) ? "Einzelstück aus der Werkstatt: Wir machen dir ein Angebot." : (m ? "Grundpreis in dieser Farbwelt." : "Grundpreis " + eur(baseOf(activeProduct, state)) + " plus 25 %, egal wie viel du änderst.") + (onRequest(activeProduct) ? "" :
       (fugeExtra() ? " Bunte Fuge aus Reaktionsharz (Sondermischung): pauschal + " + eur(fugeExtra()) + ", Lieferzeit + " + SONDERFUGE_LIEFERZEIT + "." : ""));
     $("v-col-name").textContent = m ? m.label : "";
-    $("v-lager").textContent = m && m.lager && activeProduct.focus && /kubus|regal/i.test(state.form) ? "Auf Lager: sofort lieferbar." : (m ? "Wird nach Bestellung für dich gefertigt." : "");
+    $("v-lager").textContent = SCHAUFENSTER ? "" : m && m.lager && activeProduct.focus && /kubus|regal/i.test(state.form) ? "Auf Lager: sofort lieferbar." : (m ? "Wird nach Bestellung für dich gefertigt." : "");
     Array.prototype.forEach.call($("v-collection").children, function (b) { b.setAttribute("aria-pressed", m && b.dataset.u === m.id ? "true" : "false"); b.hidden = isRund(activeProduct) && !!NO_FORM[uniBy(b.dataset.u).tile]; });
     var nf = $("v-noform"); if (nf) nf.hidden = !isRund(activeProduct);
     /* Muster reduziert (Florian 12.11.2026): nur Uni, Schachbrett, Getaucht. Akzente, Verlauf, Zweifarbig, Streifen entfallen (Streifen liefen über Kanten nicht durch). */
@@ -2443,7 +2470,7 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
     $("v-grout-name").textContent = nm(state.grout) + (IS_SONDER[state.grout] ? " (Sonderfuge)" : "");
     swatchRow($("v-grout"), GROUT_KEYS, state.grout, function (k) { state.grout = k; apply(); });
     swatchRow($("v-grout-s"), SONDER_KEYS, state.grout, function (k) { state.grout = k; apply(); });
-    $("v-grout-s-label").textContent = "Sonderfarbe, Reaktionsharz · + " + eur(activeProduct.fugeAufpreis || SONDERFUGE_AUFPREIS);
+    $("v-grout-s-label").textContent = "Sonderfarbe, Reaktionsharz" + (SCHAUFENSTER ? "" : " · + " + eur(activeProduct.fugeAufpreis || SONDERFUGE_AUFPREIS));
     pills($("v-finish"), [["matt", "Matt (" + tilesFor(activeProduct, "matt").length + ")"], ["glanz", "Glänzend (" + tilesFor(activeProduct, "glanz").length + ")"]], state.finish, function (k) {
       state.finish = k; state.cols = state.cols.map(function (c) { return nearestIn(nearest(c, k), tilesFor(activeProduct, k)); }); apply();
     });
@@ -2586,7 +2613,7 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
     extra: [["Schublade", "4 Fliesen breit, Vollauszug 45 cm, Öffnen per Druck (Push-to-Open)"], ["Pflanzfeld", "30 × 20 cm, 20 cm tief, Einsatz herausnehmbar"], ["Unterseite", "4 Füße, 1 cm Schattenfuge, Gesamthöhe 41 cm"]], zeichnung: "bilder/zeichnungen/couchtisch.svg" };
   DETAILS.p21 = { status: "draft", desc: "Ein Regal, das zu schweben scheint: nur 5 cm schlank, vorne weich gerundet, die Halterung unsichtbar. Für Bücher, Pflanzen und Lieblingsstücke, im Bad auch für Handtücher und Seife.",
     korpus: "Kern aus drei Lagen Multiplex, verleimt und vorne halbrund gefräst", gewicht: "ca. 8 / 10,5 / 13 kg (65 / 85 / 105 cm)", versand: "als Paket, gut geschützt",
-    extra: [["Option Haken", "schwarze Haken unten (Edelstahl, pulverbeschichtet), symmetrisch in den Fugen: beim 35er zwei, ab 65 cm drei (erste Fuge von außen und Mittelfuge) – für Schlüssel und Jacken im Flur, 20 € je Haken"], ["Montage-Set", "verdeckte Edelstahl-Träger mit Neigungsverstellung, Bohrschablone, Dübel und Edelstahlschrauben, bebilderte Anleitung"], ["Tragkraft", "bis ca. 15 kg (wird mit dem Prototyp geprüft)"], ["Wand", "für massive Wände; für Trockenbau auf Anfrage"], ["Montage", "auf Wunsch durch uns am Bodensee und in der Region"]], zeichnung: "bilder/zeichnungen/wandregal-rund.svg" };
+    extra: [["Option Haken", "schwarze Haken unten (Edelstahl, pulverbeschichtet), symmetrisch in den Fugen: beim 35er zwei, ab 65 cm drei (erste Fuge von außen und Mittelfuge) – für Schlüssel und Jacken im Flur" + (SCHAUFENSTER ? "" : ", 20 € je Haken")], ["Montage-Set", "verdeckte Edelstahl-Träger mit Neigungsverstellung, Bohrschablone, Dübel und Edelstahlschrauben, bebilderte Anleitung"], ["Tragkraft", "bis ca. 15 kg (wird mit dem Prototyp geprüft)"], ["Wand", "für massive Wände; für Trockenbau auf Anfrage"], ["Montage", "auf Wunsch durch uns am Bodensee und in der Region"]], zeichnung: "bilder/zeichnungen/wandregal-rund.svg" };
   DETAILS.p20 = { status: "draft", desc: "Der Pflanzfeld-Couchtisch mit weichen Kanten: Viertelstäbe in Fliesenfarbe an allen Außenkanten, hinten rechts ein längliches Pflanzfeld, 30 × 20 cm, einfach im Fliesenfeld ausgespart. Vorne eine Schublade, die man nicht sieht, ihre Front sind Fliesen im Raster. Unten ungefliest auf kleinen Füßen.",
     korpus: "Hartschaum-Trägerplatten, Schubkasten aus Multiplex eingebaut, Pflanzfeld abgedichtet", gewicht: "folgt", versand: "Spedition oder Lieferung in der Region",
     extra: [["Schublade", "3 Fliesen breit, Vollauszug 40 cm, Öffnen per Druck (Push-to-Open)"], ["Pflanzfeld", "30 × 20 cm, im Fliesenfeld ausgespart, Kante auf Gehrung, Einsatz herausnehmbar"], ["Kanten", "Viertelstab 2,5 cm in 10-cm-Stücken, 8 Kugelecken"]] };
@@ -2616,8 +2643,8 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
   function baseOf(p, s) { if (p.sizes) { var z = p.sizes.filter(function (x) { return x.form === s.form; })[0]; if (z) return z.base; } return p.base; }
   function minBase(p) { return p.sizes ? Math.min.apply(null, p.sizes.map(function (x) { return x.base; })) : p.base; }
   /* Werkstatt-Stücke (ohne focus): Preis auf Anfrage (Florian 13.11.2026); Preise bleiben intern im Code */
-  function onRequest(p) { return !p.focus; }
-  function priceTxt(v) { return v == null ? "auf Anfrage" : eur(v); }
+  function onRequest(p) { return SCHAUFENSTER || !p.focus; }
+  function priceTxt(v) { return v == null ? (SCHAUFENSTER ? "Preis folgt" : "auf Anfrage") : eur(v); }
   function priceFor(p, s) { if (onRequest(p)) return null; var u = matchUni(s); var b = baseOf(p, s); return (u ? b : surcharged(b)) + optsPrice(p, s) + (IS_SONDER[s.grout] ? (p.fugeAufpreis || SONDERFUGE_AUFPREIS) : 0); }
   function descFor(s) { var u = matchUni(s); return (u ? "Farbwelt " + u.label + ": " : PATTERNS[s.pattern][0] + ": ") + s.cols.slice(0, needed(s)).map(nm).join(" / ") + (s.finish === "matt" ? " matt" : " glänzend") + ", Fuge " + nm(s.grout); }
   function renderImg(p) { var c = cards[p.id]; return (c && c.cache && c.cache._show) || (thumbs[p.id] && thumbs[p.id].querySelector("img").src) || ""; }
@@ -2639,11 +2666,11 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
     if (p.studio) gal.push({ src: p.studio, alt: p.kind + " " + p.name + " (Visualisierung)", label: "Bild", cover: true });
     gal.push({ src: (cards[p.id].photo || p.studio) ? renderImg(p) : cards[p.id].img.src, alt: p.kind + " " + p.name + " als 3D-Ansicht", label: "3D", cover: false });
     var rows = [["Maße", f.dims + " (B × T × H)"], ["Fliesen", collOf(p) === "atelier" ? "Sonderserie: " + f.tile + ", Farben und Oberflächen je nach Serie, Auswahl auf Anfrage" : "Glasiertes Feinsteinzeug " + f.tile.replace("Fliese ", "") + (p.proto ? ", Prototyp: " + p.proto : "") + (isRund(p) ? ", " + (tilesFor(p, "matt").length + tilesFor(p, "glanz").length) + " Farben wählbar (alle mit passenden Formstücken)" : ", 54 Farben wählbar")], ["Fuge", "Fugenmörtel, 27 Farben ohne Aufpreis; bunte Fugen als Reaktionsharz-Sonderfuge"], [collOf(p) === "atelier" ? "Serie" : "Linie", COLLS[collOf(p)].name + (collOf(p) !== "raster" ? " (Entwurf)" : "")], ["Kanten", collOf(p) === "rund" ? (f.parts()[0].t === "rbox" ? "Viertelstab-Formstücke in Fliesenfarbe, Fugen im Raster der Flächen" : "Gerundete Formen (Entwurf, wird überarbeitet)") : "Alle Außenkanten auf Gehrung" + (p.twin ? "" : (p.id !== "p14" && p.series === "Taglio" ? " · auf Anfrage auch mit Viertelstab (Tondo)" : ""))], ["Kanten-Partner", p.twin ? (function () { var t = PRODUCTS.filter(function (x) { return x.id === p.twin; })[0]; return t ? t.name + " (" + (collOf(t) === "rund" ? "mit Viertelstab" : "auf Gehrung") + "), im Konfigurator umschaltbar" : ""; })() : ""], ["Korpus", d.korpus]].filter(function (r) { return r[1] !== ""; }).concat(d.extra).concat([["Gewicht", d.gewicht], ["Lieferzeit", LIEFERZEIT], ["Lieferung", d.versand], ["Pflege", PFLEGE]]);
-    if (p.options) rows.splice(1, 0, ["Optionen", p.options.map(function (o) { return o.label + " + " + (o.perPiece ? eur(o.perPiece) + " je " + o.unit + " (" + Object.keys(o.count).map(function (k) { return F[k].dims.split(" ×")[0] + " cm: " + o.count[k]; }).join(" · ") + ")" : eur(o.price)); }).join("<br>") + '<br><small>wählbar im Konfigurator</small>']);
+    if (p.options) rows.splice(1, 0, ["Optionen", p.options.map(function (o) { return SCHAUFENSTER ? o.label : o.label + " + " + (o.perPiece ? eur(o.perPiece) + " je " + o.unit + " (" + Object.keys(o.count).map(function (k) { return F[k].dims.split(" ×")[0] + " cm: " + o.count[k]; }).join(" · ") + ")" : eur(o.price)); }).join("<br>") + '<br><small>wählbar im Konfigurator</small>']);
     if (p.sizes) {
       var lang = /^regal/.test(p.form);   /* Wandregal: Längen; Kubus: Größen (12.11.2026) */
       rows[0] = ["Maße", p.sizes.map(function (z) { return F[z.form].dims; }).join("<br>") + " <small>(B × T × H)</small>"];
-      rows.splice(1, 0, [lang ? "Längen & Preise" : "Größen & Preise", p.sizes.map(function (z) { return z.label + ": " + eur(z.base); }).join(" · ")]);
+      rows.splice(1, 0, [SCHAUFENSTER ? (lang ? "Längen" : "Größen") : (lang ? "Längen & Preise" : "Größen & Preise"), p.sizes.map(function (z) { return SCHAUFENSTER ? z.label : z.label + ": " + eur(z.base); }).join(" · ")]);
     }
     /* Weitere Möbel: zuerst der Kanten-Partner, dann Kernstücke derselben Linie, dann der Rest (Florian 16.11.2026) */
     var tw = p.twin ? PRODUCTS.filter(function (x) { return x.id === p.twin; }) : [];
@@ -2657,7 +2684,7 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
       '<div class="pd-info"><span class="pd-status ' + d.status + '">' + STATUS_TXT[d.status] + '</span>' +
       '<h1 class="pd-title">' + (p.series ? '<span class="pd-ser">FMK · Linie ' + p.series + '</span><span class="pd-no">' + (p.sizes && p.stueck ? p.stueck : p.name) + '</span>' : p.name) + '</h1><p class="pd-kind">' + p.kind + '</p>' +
       (p.sizes && !onRequest(p) ? '<div class="pills pd-sizes" id="pd-sizes" role="group" aria-label="Größe">' + p.sizes.map(function (z) { return '<button type="button" class="pill" data-form="' + z.form + '" aria-pressed="' + (z.form === selForm) + '">' + z.label + '</button>'; }).join("") + '</div>' : '') +
-      (onRequest(p) ? '<div class="pd-price">Preis auf Anfrage<small>Wir bauen es für dich und machen dir ein Angebot.</small></div>' : '<div class="pd-price" id="pd-price">' + (p.sizes ? eur(baseOf(p, { form: selForm })) : 'ab ' + eur(minBase(p))) + '<small>' + (p.sizes ? '<span id="pd-dims">' + F[selForm].dims + '</span> · ' : '') + 'in einer Farbwelt, inkl. MwSt.</small></div>') +
+      (SCHAUFENSTER ? '<div class="pd-price">Preis folgt im Januar<small>Sobald die ersten Stücke gebaut sind. Eine Anfrage kannst du schon jetzt schicken.</small></div>' : onRequest(p) ? '<div class="pd-price">Preis auf Anfrage<small>Wir bauen es für dich und machen dir ein Angebot.</small></div>' : '<div class="pd-price" id="pd-price">' + (p.sizes ? eur(baseOf(p, { form: selForm })) : 'ab ' + eur(minBase(p))) + '<small>' + (p.sizes ? '<span id="pd-dims">' + F[selForm].dims + '</span> · ' : '') + 'in einer Farbwelt, inkl. MwSt.</small></div>') +
       '<p class="pd-desc">' + d.desc + '</p>' +
       '<div class="pd-cta"><button class="btn dark" type="button" id="pd-conf">Farben &amp; Muster konfigurieren</button><button class="btn light" type="button" id="pd-ask">Unverbindlich anfragen</button></div>' +
       '<dl class="spec">' + rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join("") + '</dl>' +
@@ -2711,6 +2738,7 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
       showOnly("konf"); window.scrollTo(0, 0); document.title = "Konfigurator · FMK Furniture by FVG";
       setTimeout(function () { if (viewR) { fitView(); rebuild(true); } }, 60); return;   /* 3D war versteckt: Größe und Ausschnitt neu */
     }
+    if (SCHAUFENSTER && (location.hash === "#/preise" || location.hash === "#preise")) { location.replace("#/"); return; }
     if (location.hash === "#/preise" || location.hash === "#preise") {
       if (location.hash === "#preise") { location.replace("#/preise"); return; }
       showOnly("preis"); window.scrollTo(0, 0); document.title = "Preise · FMK Furniture by FVG"; return;
@@ -2735,6 +2763,13 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
     var f = $("ask");
     if (!f.msg.value.trim()) f.msg.value = "Ich möchte wissen, was die Lieferung kostet.\nStück(e): \nLieferung bis in die Wohnung (Stockwerk, Aufzug?): ";
     openCart(true); setTimeout(function () { f.ort.focus(); }, 50);
+  });
+  if (SCHAUFENSTER) { document.documentElement.classList.add("schaufenster");
+    setTimeout(function () { var pr = $("preis"); if (pr) pr.innerHTML = ""; document.querySelectorAll(".nur-verkauf").forEach(function (e) { e.remove(); }); }, 0); }   /* Preise auch nicht im Seitentext (Suchmaschinen) */
+  $("gr-ask").addEventListener("click", function () {
+    var f = $("ask");
+    if (!f.msg.value.trim()) f.msg.value = "Bitte merkt mich für die Gründer-Edition „77“ vor.\nInteresse an: Cubo 30 Taglio / Cubo 35 Tondo / beide\nAnzahl: ";
+    openCart(true); setTimeout(function () { f.name.focus(); }, 50);
   });
   $("faq-ask").addEventListener("click", function () { openCart(true); setTimeout(function () { $("ask").msg.focus(); }, 50); });
   $("pj-ask").addEventListener("click", function () {
