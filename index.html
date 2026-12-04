@@ -14,7 +14,7 @@
 .gr-pic img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r, 4px); display: block; background: #e9e6df; }
 .gr-badge { position: absolute; left: 16px; bottom: 16px; background: linear-gradient(135deg, #d9bf7a, #b8994f); color: #2a2210; font-size: 13px; font-weight: 500; letter-spacing: .04em; padding: 6px 12px; border-radius: 3px; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
 @media (max-width: 760px) { .gr-in { grid-template-columns: 1fr; } .gr-pic { order: -1; } }
-html.schaufenster .nav-preise, html.schaufenster .nur-verkauf, html.schaufenster #sum-row { display: none; }
+html.schaufenster .nav-preise, html.schaufenster .nur-verkauf, html.schaufenster #sum-row, html:not(.schaufenster) .nur-schaufenster { display: none; }
 </style>
 </head>
 <body>
@@ -781,7 +781,7 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
         <h1>Möbel aus Fliese. <span class="h1-sub">Vom Meisterbetrieb.</span></h1>
         <div class="hero-side">
           <p>Seit 1977 verlegen wir Fliesen am Bodensee. Jetzt bauen wir Möbel daraus: von Hand, Fliese für Fliese, mit umlaufend gleichbleibendem Fugenbild.</p>
-          <div class="hero-ctas"><a class="cta" href="#kollektion">Kollektion ansehen</a><a class="cta ghost" href="#musterbox">Musterbox bestellen</a></div>
+          <div class="hero-ctas"><a class="cta" href="#kollektion">Kollektion ansehen</a><a class="cta ghost" href="#musterbox"><span class="nur-verkauf">Musterbox bestellen</span><span class="nur-schaufenster">Musterbox vormerken</span></a></div>
         </div>
       </div>
       <div class="hero-media">
@@ -896,7 +896,7 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
       <div class="sec-head"><h2>So kommt dein Stück zu dir.</h2><p>Gebaut in Konstanz, von den Fliesenlegern der FVG – Stück für Stück nach deiner Bestellung.</p></div>
       <ol class="gebaut weg">
         <li><b>Zusammenstellen</b><span>Im Konfigurator Größe, Farbe, Fuge und Optionen wählen. Du siehst alles sofort in 3D, der Preis läuft mit.</span><a href="#/konfigurator">Zum Konfigurator →</a></li>
-        <li><b>Fliesen fühlen</b><span>Mit der Musterbox: bis zu fünf Fliesen und eine Fugenprobe, 15 €, beim Kauf angerechnet.</span><a href="#/muster">Musterbox →</a></li>
+        <li><b>Fliesen fühlen</b><span>Mit der Musterbox: bis zu fünf Fliesen und eine Fugenprobe<span class="nur-verkauf">, 15 €, beim Kauf angerechnet</span><span class="nur-schaufenster">, ab Januar</span>.</span><a href="#/muster">Musterbox →</a></li>
         <li><b>Angebot</b><span>Du schickst die Anfrage, wir melden uns persönlich mit Angebot und Liefertermin. Mit der Anzahlung geht dein Stück in die Werkstatt.</span></li>
         <li><b>Gebaut in Konstanz</b><span>Fliese für Fliese verlegt und von Hand verfugt, in der Regel 6 bis 8 Wochen. Unter jedem Stück eine Plakette mit Nummer und Namen.</span></li>
         <li><b>Bei dir</b><span>Kleine Stücke als Paket, große per Spedition oder mit Aufstellung durch uns in der Region.</span><a href="#/versand">Lieferung →</a></li>
@@ -929,7 +929,7 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
       <div class="mbox-text">
         <h2>Die Musterbox.</h2>
         <p>Farben wirken in deinem Licht anders als am Bildschirm. Such dir bis zu fünf Fliesen aus, wir legen eine Fugenprobe dazu und schicken dir alles nach Hause.</p>
-        <ul class="mbox-facts"><li><b>5 Fliesen</b> deiner Wahl, matt oder glänzend</li><li><b>Fugenprobe</b> in deiner Wunschfarbe</li><li><b>15 €</b> inkl. Versand, beim Kauf angerechnet</li></ul>
+        <ul class="mbox-facts"><li><b>5 Fliesen</b> deiner Wahl, matt oder glänzend</li><li><b>Fugenprobe</b> in deiner Wunschfarbe</li><li class="nur-verkauf"><b>15 €</b> inkl. Versand, beim Kauf angerechnet</li><li class="nur-schaufenster"><b>Ab Januar</b>, wenn die neuen Farben da sind</li></ul>
         <a class="cta" href="#/muster">Farben aussuchen</a>
       </div>
       <div class="mbox-tiles" aria-hidden="true"><i style="background:#63A2A7"></i><i style="background:#F5ECDC"></i><i style="background:#2B2C29"></i><i style="background:#DCC8B2"></i><i style="background:#A0C7D6"></i></div>
@@ -1146,7 +1146,7 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
     <div class="ab-sec">
       <div class="ab-head"><h2>Drei Wege zu dir</h2><p>Welcher Weg passt, hängt von Größe und Gewicht ab. Auf jeder Produktseite steht, wie das Stück geliefert wird.</p></div>
       <div class="vs-ways">
-        <div><span class="vs-tag">Festpreis</span><b>Paket</b><span>Für kleine, leichte Stücke wie den Kubus. Stabil verpackt mit Kantenschutz, Zustellung an die Haustür.</span><em>39 € innerhalb Deutschlands</em></div>
+        <div><span class="vs-tag"><span class="nur-verkauf">Festpreis</span><span class="nur-schaufenster">Kleine Stücke</span></span><b>Paket</b><span>Für kleine, leichte Stücke wie den Kubus. Stabil verpackt mit Kantenschutz, Zustellung an die Haustür.</span><em><span class="nur-verkauf">39 € innerhalb Deutschlands</span><span class="nur-schaufenster">Preis folgt</span></em></div>
         <div><span class="vs-tag">nach Angebot</span><b>Spedition</b><span>Für Couchtische, Bars, Sideboards und Pflanzkübel. Auf Palette, gesichert in Kiste oder Rahmen, mit Terminabsprache. Bis zur Bordsteinkante, auf Wunsch bis in die Wohnung.</span><em>Kosten im Angebot, je nach PLZ und Gewicht</em></div>
         <div><span class="vs-tag">nach Angebot</span><b>Lieferung &amp; Aufstellen</b><span>Am Bodensee und in der Region bringen wir das Möbel selbst, stellen es auf und nehmen die Verpackung wieder mit. Tresen und Sonderanfertigungen montieren wir vor Ort.</span><em>Kosten im Angebot, je nach Entfernung</em></div>
       </div>
@@ -1213,7 +1213,7 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
         <details><summary>Wie bestelle ich?</summary><div>Stell dir ein Stück zusammen und schick uns eine Anfrage. Du bekommst innerhalb von zwei Werktagen ein Angebot. Mit deiner Zusage und einer Anzahlung beginnen wir mit der Fertigung.</div></details>
         <details class="nur-verkauf"><summary>Was kosten eigene Farben und Muster?</summary><div>Die 8 Farbwelten gibt es zum Grundpreis. Eigene Farben oder ein Muster kosten einheitlich 25 % mehr, egal wie viel du änderst. Bunte Fugen aus Reaktionsharz kosten pauschal 250 € je Stück extra.</div></details>
         <details><summary>Geht es auch in anderen Maßen?</summary><div>Ja. Wir bauen auf dem 10-cm-Raster der Fliese, Sondermaße und ganz eigene Ideen sind als Sonderanfertigung möglich.</div></details>
-        <details><summary>Kann ich Fliesenmuster bekommen?</summary><div>Ja, mit der <a href="#/muster">Musterbox</a>: bis zu fünf Fliesen deiner Wahl und eine Fugenprobe für 15 € inkl. Versand. Beim Kauf eines Möbels rechnen wir die 15 € an.</div></details>
+        <details><summary>Kann ich Fliesenmuster bekommen?</summary><div>Ja, mit der <a href="#/muster">Musterbox</a>: bis zu fünf Fliesen deiner Wahl und eine Fugenprobe<span class="nur-verkauf"> für 15 € inkl. Versand. Beim Kauf eines Möbels rechnen wir die 15 € an</span><span class="nur-schaufenster">. Die Musterbox gibt es ab Januar mit den neuen Farben, vormerken kannst du sie schon jetzt</span>.</div></details>
       </div>
       <div class="faq-group"><h2>Lieferung &amp; Montage</h2>
         <details><summary>Wie lange dauert es?</summary><div>Kuben und Wandregale in den Lagerfarben wollen wir künftig vorrätig halten, sie gehen dann innerhalb weniger Tage raus. Alles andere fertigen wir für dich: derzeit rund 6 bis 8 Wochen nach Anzahlung, bei bunten Sonderfugen etwa 1 bis 2 Wochen mehr.</div></details>
@@ -1319,7 +1319,7 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
     </div>
 
     <div class="ab-sec ab-visit mat-order" id="muster">
-      <div><h2>Musterbox bestellen</h2><p>Merke dir bis zu fünf Farben vor. Wir schicken dir die Fliesen mit einer Fugenprobe zu, damit du Farbe und Oberfläche in deinem Licht sehen kannst. 15 € inkl. Versand, beim Kauf eines Möbels angerechnet.</p>
+      <div><h2><span class="nur-verkauf">Musterbox bestellen</span><span class="nur-schaufenster">Musterbox vormerken</span></h2><p>Merke dir bis zu fünf Farben vor. Wir schicken dir die Fliesen mit einer Fugenprobe zu, damit du Farbe und Oberfläche in deinem Licht sehen kannst.<span class="nur-verkauf"> 15 € inkl. Versand, beim Kauf eines Möbels angerechnet.</span><span class="nur-schaufenster"> Versand ab Januar, wenn die neuen Farben da sind.</span></p>
         <div class="mat-pick" id="mat-pick"></div></div>
       <button class="btn dark" type="button" id="mat-order">Musterbox anfragen</button>
     </div>
@@ -2584,7 +2584,7 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
       korpus: "Holz, vom Schreiner gefertigt", gewicht: "ca. 51 kg Fliesen, dazu der Korpus", versand: "Spedition auf Palette oder Lieferung mit Aufstellung in der Region",
       extra: [["Ablage", "30 cm tief, 20 cm hoch, vorne offen"], ["Deckel", "10 cm stark, 30 cm frei auskragend"], ["Rückseite", "gefliest wie die Front, frei im Raum stellbar"]], zeichnung: "bilder/zeichnungen/bar.svg" },
     p7: { status: "proto", desc: "Klein, aber nicht zu übersehen. Mit 30 cm ein Beistelltisch, Pflanzenständer oder Nachttisch, mit 40 cm ein Hocker, auf Wunsch mit Filzauflage. Leicht genug, um ihn dorthin zu tragen, wo er gerade gebraucht wird.",
-      korpus: "Hartschaum-Trägerplatten mit Zementbeschichtung", gewicht: "ca. 6 kg Fliesen, insgesamt leicht", versand: "als Paket, 39 € innerhalb Deutschlands", zeichnung: "bilder/zeichnungen/kubus.svg" },
+      korpus: "Hartschaum-Trägerplatten mit Zementbeschichtung", gewicht: "ca. 6 kg Fliesen, insgesamt leicht", versand: SCHAUFENSTER ? "als Paket innerhalb Deutschlands" : "als Paket, 39 € innerhalb Deutschlands", zeichnung: "bilder/zeichnungen/kubus.svg" },
     p14: { status: "build", desc: "Ein Empfangstresen für Praxis, Büro oder Laden: ein hohes Portal aus zwei gefliesten Seitenwangen und einem Deckel, vorne eine Wand aus 40 Glasbausteinen, die das Licht durchlassen. Hinten bleibt er offen für den Arbeitsplatz. Gerade entsteht der erste für eine Praxis in Konstanz.",
       korpus: "Holz, tragend (Schreiner)", gewicht: "ca. 50 kg Fliesen, dazu Glasbausteine und Korpus", versand: "Lieferung und Montage vor Ort",
       extra: [["Aufbau", "Seitenwangen und Deckel je 10 cm stark, gefliest"], ["Front", "8 × 5 Glasbausteine 19 × 19 × 8 cm"], ["Rückseite", "offen"]], zeichnung: "bilder/zeichnungen/tresen.svg" },
@@ -2920,7 +2920,8 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
   SONDER_KEYS.forEach(function (k) { var i = document.createElement("i"); i.style.background = hex(k); i.title = nm(k); $("mat-sonder").appendChild(i); });
   $("mat-order").addEventListener("click", function () {
     var f = $("ask"); f.muster.checked = true;
-    var t = muster.length ? "Bitte schickt mir die Musterbox (15 €, wird beim Kauf angerechnet) mit: " + muster.map(function (k) { return nm(k) + (FIN[k] === "matt" ? " matt" : " glänzend"); }).join(", ") + "." : "Bitte schickt mir die Musterbox (15 €, wird beim Kauf angerechnet). Farben: ";
+    var mbx = SCHAUFENSTER ? "Bitte merkt mir die Musterbox vor (Versand ab Januar)" : "Bitte schickt mir die Musterbox (15 €, wird beim Kauf angerechnet)";
+    var t = muster.length ? mbx + " mit: " + muster.map(function (k) { return nm(k) + (FIN[k] === "matt" ? " matt" : " glänzend"); }).join(", ") + "." : mbx + ". Farben: ";
     f.msg.value = f.msg.value.trim() ? f.msg.value.trim() + "\n" + t : t;
     openCart(true); setTimeout(function () { f.name.focus(); }, 50);
   });
