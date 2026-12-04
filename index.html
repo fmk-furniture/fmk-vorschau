@@ -1295,7 +1295,7 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
     </div>
 
     <div class="ab-sec">
-      <div class="ab-head"><h2>Fliesen</h2><p>Glasiertes Feinsteinzeug aus Italien im Format 10 × 10 cm, 6,8 mm stark, frostfest und unempfindlich gegen Flecken. 54 Farben: 38 matt und 16 glänzend.</p></div>
+      <div class="ab-head"><h2>Fliesen</h2><p>Glasiertes Feinsteinzeug aus Italien im Format 10 × 10 cm, 7 mm stark, frostfest und pflegeleicht. 34 Farben matt, 26 davon auch glänzend. Die Formstücke für runde Kanten gibt es in jeder Farbe.</p></div>
       <div class="mat-tabs pills" id="mat-tabs"><button class="pill" type="button" data-f="matt" aria-pressed="true">Matt (38)</button><button class="pill" type="button" data-f="glanz" aria-pressed="false">Glänzend (16)</button></div>
       <div class="mat-grid" id="mat-tiles"></div>
       <p class="pd-note">Tippe auf eine Farbe, um sie als Muster vorzumerken. Bildschirmfarben können vom Original abweichen, darum gibt es den Musterservice.</p>
@@ -1409,6 +1409,7 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
 <script>
 (function () {
   "use strict";
+  var STUDIO_FARBEN = false;   /* Studio-Bilder je Farbwelt: aus, bis die Renderings in den neuen Farben fertig sind (04.12.2026) */
   var SCHAUFENSTER = true;   /* Weihnachten 2026: Seite online ohne Preise und ohne Kauf (Florian 04.12.2026). Zum Verkaufsstart auf false. */
   var PI = Math.PI, GAP = 0.6, PLATE = 0xF3F2EE, SURCHARGE = 0.25;   /* GAP: Fuge im 3D bewusst kräftiger dargestellt; seit 03.12.2026 0,6 (neue Fliese: Fuge 1,8 mm statt 1,5 mm) */
   var VS_RADIUS = 1.8;   /* Viertelstab: Breite 2,5 cm, Außenradius 1,8 cm (03.12.2026, laut Maßzeichnung, mit Muster prüfen) */
@@ -1459,10 +1460,76 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
     ["curry","Curry","#C8932C"], ["tea","Tea","#BE7D62"], ["granato","Granato","#821529"], ["cannella","Cannella","#8B3415"], ["cactus","Cactus","#556217"], ["rame","Rame","#004923"],
     ["stagno","Stagno","#BCC7B6"], ["navy","Navy","#496A7D"], ["petrolio","Petrolio","#005070"], ["prussia","Prussia","#153F6D"]
   ];
+  /* Neue Fliese seit 04.12.2026 (Florian): 34 Farben matt, 26 glänzend, Formstücke in allen Farben. Farbtöne aus der Farbtafel des Herstellers (projektwissen/31). Alte Farben oben bleiben nur für Prototyp-Beschreibungen, werden nicht angeboten. */
+  var VFL_MATT = [
+    ["v_ghiaccio","Ghiaccio","#F8F6F3"],
+    ["v_latte","Latte","#F2F0E7"],
+    ["v_seta","Seta","#EEE4CF"],
+    ["v_beige","Beige","#D4BFA3"],
+    ["v_tortora","Tortora","#B8AD99"],
+    ["v_caffe","Caffè","#3E372F"],
+    ["v_nero","Nero","#232021"],
+    ["v_ferro","Ferro","#51504E"],
+    ["v_grigio","Grigio","#8A877D"],
+    ["v_argento","Argento","#D9D6D2"],
+    ["v_perla","Perla","#E4E0E0"],
+    ["v_lilla","Lilla","#E8E6E1"],
+    ["v_rosa","Rosa","#E2D0C6"],
+    ["v_cipria","Cipria","#B7927D"],
+    ["v_mattone","Mattone","#A06C5B"],
+    ["v_granata","Granata","#663F3A"],
+    ["v_rosso","Rosso","#B45341"],
+    ["v_mandarino","Mandarino","#DBB17D"],
+    ["v_giallo","Giallo","#CFBF8A"],
+    ["v_senape","Senape","#C5B46E"],
+    ["v_cedro","Cedro","#DDD38A"],
+    ["v_pistacchio","Pistacchio","#AFC48E"],
+    ["v_malachite","Malachite","#22494B"],
+    ["v_turchese","Turchese","#567772"],
+    ["v_mastice","Mastice","#A8B4A4"],
+    ["v_giada","Giada","#BFD5BE"],
+    ["v_laguna","Laguna","#C1D5CA"],
+    ["v_ceruleo","Ceruleo","#3E6D7F"],
+    ["v_petrolio","Petrolio","#274D5C"],
+    ["v_azzurro","Azzurro","#DAECEE"],
+    ["v_cielo","Cielo","#97CDE2"],
+    ["v_bluavio","Blu Avio","#5B7288"],
+    ["v_cobalto","Cobalto","#1F3156"],
+    ["v_lavanda","Lavanda","#95859D"]
+  ];
+  var VFL_GLANZ = [
+    ["v_ghiaccio_g","Ghiaccio","#F8F6F3"],
+    ["v_seta_g","Seta","#EEE4CF"],
+    ["v_tortora_g","Tortora","#B8AD99"],
+    ["v_nero_g","Nero","#232021"],
+    ["v_ferro_g","Ferro","#51504E"],
+    ["v_grigio_g","Grigio","#8A877D"],
+    ["v_argento_g","Argento","#D9D6D2"],
+    ["v_perla_g","Perla","#E4E0E0"],
+    ["v_rosa_g","Rosa","#E2D0C6"],
+    ["v_cipria_g","Cipria","#B7927D"],
+    ["v_granata_g","Granata","#663F3A"],
+    ["v_rosso_g","Rosso","#B45341"],
+    ["v_mandarino_g","Mandarino","#DBB17D"],
+    ["v_giallo_g","Giallo","#CFBF8A"],
+    ["v_senape_g","Senape","#C5B46E"],
+    ["v_pistacchio_g","Pistacchio","#AFC48E"],
+    ["v_malachite_g","Malachite","#22494B"],
+    ["v_turchese_g","Turchese","#567772"],
+    ["v_mastice_g","Mastice","#A8B4A4"],
+    ["v_laguna_g","Laguna","#C1D5CA"],
+    ["v_ceruleo_g","Ceruleo","#3E6D7F"],
+    ["v_petrolio_g","Petrolio","#274D5C"],
+    ["v_azzurro_g","Azzurro","#DAECEE"],
+    ["v_cielo_g","Cielo","#97CDE2"],
+    ["v_bluavio_g","Blu Avio","#5B7288"],
+    ["v_cobalto_g","Cobalto","#1F3156"]
+  ];
   var FIN = {}, TILES = { matt: [], glanz: [] };
-  [[FLIESE_MATT, "matt"], [FLIESE_GLANZ, "glanz"]].forEach(function (x) { x[0].forEach(function (c) { C[c[0]] = [c[1], c[2]]; FIN[c[0]] = x[1]; TILES[x[1]].push(c[0]); }); });
+  [[FLIESE_MATT, "matt"], [FLIESE_GLANZ, "glanz"]].forEach(function (x) { x[0].forEach(function (c) { C[c[0]] = [c[1], c[2]]; FIN[c[0]] = x[1]; }); });
+  [[VFL_MATT, "matt"], [VFL_GLANZ, "glanz"]].forEach(function (x) { x[0].forEach(function (c) { C[c[0]] = [c[1], c[2]]; FIN[c[0]] = x[1]; TILES[x[1]].push(c[0]); }); });
   /* Tondo (16.11.2026): Formstücke (Viertelstab, Kugelecke) gibt es nicht in allen Farben → diese Farben bei Tondo nicht anbieten */
-  var NO_FORM = { torba: 1, cromo: 1, vermiglio: 1, kiwi: 1, galassia: 1, pioggia: 1, navy: 1 };
+  var NO_FORM = {};   /* seit 04.12.2026: Formstücke in allen Farben */
   function isRund(p) { return !!p && collOf(p) === "rund"; }
   function tilesFor(p, f) { return isRund(p) ? TILES[f].filter(function (k) { return !NO_FORM[k]; }) : TILES[f]; }
   function nearestIn(k, list) {
@@ -1624,15 +1691,15 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
   /* Farbwelt (Florian, 12.11.2026): 8 feste Kombinationen, alle mit Standardfuge (ohne Aufpreis).
      Lager (kleine Stücke sofort lieferbar): Salvia, Kontrast, Aloe. Auf Bestellung: Vanadio, Cromo, Vermiglio, Petrolio, Cobalto.
      Frühere Kombis mit Sonderfuge (Tomate, Laube, …) und Raster entfallen; über „Eigene Auswahl“ weiter möglich. */
-  var UNI = [
-    { id: "salvia", label: "Salvia", tile: "salvia", grout: "n11", lager: true },
-    { id: "kontrast", label: "Kontrast", tile: "nero", grout: "n20", lager: true },
-    { id: "salbei", label: "Aloe", tile: "aloe", grout: "n11", lager: true },
-    { id: "vanadio", label: "Vanadio", tile: "vanadio", grout: "n40" },
-    { id: "cromo", label: "Cromo", tile: "cromo", grout: "n40" },
-    { id: "vermiglio", label: "Vermiglio", tile: "vermiglio", grout: "n20" },
-    { id: "petrol", label: "Petrolio", tile: "petrolio", grout: "n20" },
-    { id: "kobalt", label: "Cobalto", tile: "cobalto", grout: "n20" }
+  var UNI = [   /* 8 feste Kombis (Florian 04.12.2026): Fliese + PCI-Fuge, auf Lager. 5 matt, 3 glänzend */
+    { id: "ghiaccio", label: "Ghiaccio", tile: "v_ghiaccio", grout: "n20", lager: true },
+    { id: "kontrast", label: "Kontrast", tile: "v_nero", grout: "n20", lager: true },
+    { id: "mastice", label: "Mastice", tile: "v_mastice", grout: "n11", lager: true },
+    { id: "rosso", label: "Rosso", tile: "v_rosso", grout: "n11", lager: true },
+    { id: "cielo", label: "Cielo", tile: "v_cielo", grout: "n20", lager: true },
+    { id: "malachite", label: "Malachite", tile: "v_malachite_g", grout: "n16", lager: true },
+    { id: "petrolio", label: "Petrolio", tile: "v_petrolio_g", grout: "n16", lager: true },
+    { id: "cobalto", label: "Cobalto", tile: "v_cobalto_g", grout: "n20", lager: true }
   ];
   UNI.forEach(function (u) { u.finish = FIN[u.tile]; });
   function uniBy(id) { return UNI.filter(function (u) { return u.id === id; })[0]; }
@@ -1643,7 +1710,7 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
      photos: echte Fotos des Prototyps (Ordner bilder/; optional pos = Bildausschnitt auf der Karte), proto: in welcher Ausführung er gebaut wurde.
      Fotos von Nov. 2026 sind nur Testbilder. Preise sind Annahmen bis zur Kalkulation (Fahrplan KW 46–47). */
   var PRODUCTS = [
-    { id: "p13", focus: true, studio: "bilder/studio/bar.jpg", raum: "bilder/raum/bar.jpg", name: "Banco 90", stueck: "Banco", series: "Taglio", no: "90", slug: "banco-90", oldSlug: ["taglio-121", "bar"], kind: "Kaffeebar", form: "bar", base: 3490, show: uniItem("bar","salvia"), chips: ["salvia","kontrast","salbei","vanadio","vermiglio"],
+    { id: "p13", focus: true, studio: "bilder/studio/bar.jpg", raum: "bilder/raum/bar.jpg", name: "Banco 90", stueck: "Banco", series: "Taglio", no: "90", slug: "banco-90", oldSlug: ["taglio-121", "bar"], kind: "Kaffeebar", form: "bar", base: 3490, show: uniItem("bar","mastice"), chips: ["mastice","kontrast","cielo","ghiaccio","rosso"],
       /* Rückseite immer gefliest (wie Prototyp); breite Schublade als Option (Florian 12.11.2026), Preise Annahmen */
       options: [{ id: "schublade", label: "Breite Schublade, 70 cm (Push-to-Open)", short: "Schublade", price: 450 }],
       proto: "Salvia matt, helle Fuge",
@@ -1651,7 +1718,7 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
         { src: "bilder/bar-prototyp-1.jpg", alt: "Kaffeebar aus petrolfarbenen Fliesen mit Espressomaschine und Tassen in der offenen Ablage" },
         { src: "bilder/bar-prototyp-2.jpg", alt: "Kaffeebar aus petrolfarbenen Fliesen von schräg vorne, Deckel kragt über die Tassenablage aus" }
       ] },
-    { id: "p7", twin: "p17", focus: true, studio: "bilder/studio/kubus.jpg", raum: "bilder/raum/kubus.jpg", name: "Cubo 30 / 40", stueck: "Cubo", series: "Taglio", no: "30", slug: "cubo-30", oldSlug: ["taglio-101", "kubus"], kind: "Kubus", form: "kubus", base: 690, show: uniItem("kubus","kontrast"), chips: ["kontrast","salvia","salbei","vanadio","vermiglio"],
+    { id: "p7", twin: "p17", focus: true, studio: "bilder/studio/kubus.jpg", raum: "bilder/raum/kubus.jpg", name: "Cubo 30 / 40", stueck: "Cubo", series: "Taglio", no: "30", slug: "cubo-30", oldSlug: ["taglio-101", "kubus"], kind: "Kubus", form: "kubus", base: 690, show: uniItem("kubus","kontrast"), chips: ["kontrast","mastice","cielo","ghiaccio","rosso"],
       sizes: [{ no: "30", label: "30 cm", form: "kubus", base: 690 }, { no: "40", label: "40 cm", form: "kubus40", base: 990 }],
       options: [{ id: "filz", label: "Sitzauflage Wollfilz 5 mm, rutschfest", short: "Filzauflage", price: 49 }],
       proto: "Nero matt, weiße Fuge",
@@ -1659,9 +1726,9 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
         { src: "bilder/kubus-prototyp-1.jpg", pos: "50% 42%", alt: "Schwarzer Fliesenwürfel mit weißer Fuge als Pflanzenständer, darauf eine Zimmerpflanze" }
       ] },
     /* Grundpreis 5.900 € ist eine Annahme (Preise aus dem Planungsbild bewusst nicht übernommen). building: Prototyp ist im Bau, noch keine Fotos. */
-    { id: "p14", name: "Bancone 180", stueck: "Bancone", series: "Taglio", no: "180", slug: "bancone-180", oldSlug: ["taglio-161", "tresen"], kind: "Empfangstresen", form: "tresen", base: 5900, show: uniItem("tresen","salbei"), chips: ["salbei","salvia","kontrast","vanadio","vermiglio"], building: true },
+    { id: "p14", name: "Bancone 180", stueck: "Bancone", series: "Taglio", no: "180", slug: "bancone-180", oldSlug: ["taglio-161", "tresen"], kind: "Empfangstresen", form: "tresen", base: 5900, show: uniItem("tresen","cielo"), chips: ["cielo","mastice","kontrast","ghiaccio","rosso"], building: true },
     /* Grundpreis 990 € ist eine Annahme. Prototyp: hellgraue Fliese (als Quarzo matt angenommen) mit rosa Fuge (= Sonderfuge, falls Reaktionsharz). */
-    { id: "p15", twin: "p24", focus: true, studio: "bilder/studio/kuebel.jpg", raum: "bilder/raum/kuebel.jpg", name: "Vaso 50 / 40", stueck: "Vaso", series: "Taglio", no: "50", slug: "vaso-50", oldSlug: ["taglio-141", "kuebel"], kind: "Pflanzkübel", form: "kuebel", base: 990, show: uniItem("kuebel","salvia"), chips: ["salvia","kontrast","salbei","vanadio","vermiglio"],
+    { id: "p15", twin: "p24", focus: true, studio: "bilder/studio/kuebel.jpg", raum: "bilder/raum/kuebel.jpg", name: "Vaso 50 / 40", stueck: "Vaso", series: "Taglio", no: "50", slug: "vaso-50", oldSlug: ["taglio-141", "kuebel"], kind: "Pflanzkübel", form: "kuebel", base: 990, show: uniItem("kuebel","mastice"), chips: ["mastice","kontrast","cielo","ghiaccio","rosso"],
       sizes: [{ no: "50", label: "50 cm", form: "kuebel", base: 990 }, { no: "40", label: "40 cm", form: "kuebel40", base: 690 }],
       /* Optionen (Florian 12.11.2026): Grundmodell innen offen und abgedichtet; Einsatz und Ablauf je als Option, Preise Annahmen */
       options: [{ id: "einsatz", label: "Herausnehmbarer Pflanzeinsatz", short: "Einsatz", price: 90 }, { id: "ablauf", label: "Wasserablauf mit Füßen, für draußen", short: "Ablauf", price: 90 }],
@@ -1670,46 +1737,47 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
         { src: "bilder/kuebel-prototyp-1.jpg", pos: "50% 75%", alt: "Großer Pflanzkübel aus hellgrauen Fliesen mit rosa Fuge in der FVG-Ausstellung, darin ein Gummibaum" },
         { src: "bilder/kuebel-prototyp-2.jpg", alt: "Pflanzkübel aus hellgrauen Fliesen mit rosa Fuge, Ansicht von schräg vorne zwischen Fliesenmustern" }
       ] },
-    { id: "p1", hidden: true, name: "Block", kind: "Kaffeetisch", form: "kBlock", base: 1690, show: uniItem("kBlock","vermiglio"), chips: ["vermiglio","salvia","kontrast","salbei","vanadio"] },
-    { id: "p2", hidden: true, name: "Sockel", kind: "Kaffeetisch", form: "kSockel", base: 2190, show: uniItem("kSockel","vanadio"), chips: ["vanadio","salvia","kontrast","salbei","vermiglio"] },
-    { id: "p3", hidden: true, name: "Portal", kind: "Kaffeetisch", form: "kPortal", base: 1990, show: uniItem("kPortal","vermiglio"), chips: ["vermiglio","salvia","kontrast","salbei","vanadio"] },
-    { id: "p4", hidden: true, name: "Block Lang", kind: "Couchtisch", form: "cBlock", base: 2790, show: it("cBlock","schach",["cotone","caffe"],"n11"), chips: ["salvia","kontrast","salbei","vanadio","vermiglio"] },
-    { id: "p5", hidden: true, name: "Sockel Lang", kind: "Couchtisch", form: "cSockel", base: 3190, show: uniItem("cSockel","salbei"), chips: ["salbei","salvia","kontrast","vanadio","vermiglio"] },
-    { id: "p19", twin: "p16", focus: true, studio: "bilder/studio/couchtisch.jpg", raum: "bilder/raum/couchtisch.jpg", name: "Salotto 120", stueck: "Salotto", series: "Taglio", no: "120", slug: "salotto-120", oldSlug: ["taglio-111", "couchtisch"], kind: "Couchtisch", form: "cTisch", base: 2790, show: uniItem("cTisch","kobalt"), chips: ["kobalt","salvia","kontrast","salbei","vanadio"],
+    { id: "p1", hidden: true, name: "Block", kind: "Kaffeetisch", form: "kBlock", base: 1690, show: uniItem("kBlock","rosso"), chips: ["rosso","mastice","kontrast","cielo","ghiaccio"] },
+    { id: "p2", hidden: true, name: "Sockel", kind: "Kaffeetisch", form: "kSockel", base: 2190, show: uniItem("kSockel","ghiaccio"), chips: ["ghiaccio","mastice","kontrast","cielo","rosso"] },
+    { id: "p3", hidden: true, name: "Portal", kind: "Kaffeetisch", form: "kPortal", base: 1990, show: uniItem("kPortal","rosso"), chips: ["rosso","mastice","kontrast","cielo","ghiaccio"] },
+    { id: "p4", hidden: true, name: "Block Lang", kind: "Couchtisch", form: "cBlock", base: 2790, show: it("cBlock","schach",["cotone","caffe"],"n11"), chips: ["mastice","kontrast","cielo","ghiaccio","rosso"] },
+    { id: "p5", hidden: true, name: "Sockel Lang", kind: "Couchtisch", form: "cSockel", base: 3190, show: uniItem("cSockel","cielo"), chips: ["cielo","mastice","kontrast","ghiaccio","rosso"] },
+    { id: "p19", twin: "p16", focus: true, studio: "bilder/studio/couchtisch.jpg", raum: "bilder/raum/couchtisch.jpg", name: "Salotto 120", stueck: "Salotto", series: "Taglio", no: "120", slug: "salotto-120", oldSlug: ["taglio-111", "couchtisch"], kind: "Couchtisch", form: "cTisch", base: 2790, show: uniItem("cTisch","cobalto"), chips: ["cobalto","mastice","kontrast","cielo","ghiaccio"],
       options: [{ id: "schublade", label: "Unsichtbare Schublade (Push-to-Open)", short: "Schublade", price: 390 }, { id: "pflanz", label: "Pflanzfeld 30 × 20 cm mit Einsatz", short: "Pflanzfeld", price: 290 }] },
-    { id: "p6", name: "Ponte 120", stueck: "Ponte", series: "Taglio", no: "120", slug: "ponte-120", oldSlug: ["taglio-112", "portal-lang"], kind: "Couchtisch", form: "cPortal", base: 2990, show: uniItem("cPortal","petrol"), chips: ["petrol","salvia","kontrast","salbei","vanadio"] },
+    { id: "p6", name: "Ponte 120", stueck: "Ponte", series: "Taglio", no: "120", slug: "ponte-120", oldSlug: ["taglio-112", "portal-lang"], kind: "Couchtisch", form: "cPortal", base: 2990, show: uniItem("cPortal","petrolio"), chips: ["petrolio","mastice","kontrast","cielo","ghiaccio"] },
     /* Portal quadratisch (Florian 12.11.2026): kleinerer Couchtisch in gängiger Größe 80 × 80, Preis Annahme */
-    { id: "p22", name: "Ponte 80", stueck: "Ponte", series: "Taglio", no: "80", slug: "ponte-80", oldSlug: ["taglio-113", "portal-quadrat"], kind: "Couchtisch", form: "kPortalQ", base: 2490, show: uniItem("kPortalQ","kontrast"), chips: ["kontrast","salvia","salbei","petrol","vanadio"] },
-    { id: "p8", hidden: true, coll: "rund", name: "Trommel", kind: "Beistelltisch", form: "trommel", base: 1490, show: it("trommel","teile",["paprika","cedro"],"n11"), chips: ["salvia","kontrast","salbei","vanadio","vermiglio"] },
-    { id: "p9", name: "Arco 120", stueck: "Arco", series: "Taglio", no: "120", slug: "arco-120", oldSlug: ["taglio-152", "bogen"], kind: "Konsole", form: "bogen", base: 3900, show: uniItem("bogen","salbei"), chips: ["salbei","salvia","kontrast","vanadio","vermiglio"] },
-    { id: "p10", hidden: true, coll: "rund", name: "Welle", kind: "Raumteiler", form: "welle", base: 6900, show: uniItem("welle","kontrast"), chips: ["kontrast","salvia","salbei","vanadio","vermiglio"] },
-    { id: "p11", name: "Scala 120", stueck: "Scala", series: "Taglio", no: "120", slug: "scala-120", oldSlug: ["taglio-151", "stufe"], kind: "Stufenregal", form: "stufe", base: 3600, show: uniItem("stufe","vermiglio"), chips: ["salvia","kontrast","salbei","vanadio","vermiglio"] },
-    { id: "p12", hidden: true, coll: "rund", name: "Kapsel", kind: "Sitzbank", form: "kapsel", base: 4900, show: it("kapsel","akzent",["cobalto","marina","notte"],"n20"), chips: ["salvia","kontrast","salbei","vanadio","vermiglio"] },
+    { id: "p22", name: "Ponte 80", stueck: "Ponte", series: "Taglio", no: "80", slug: "ponte-80", oldSlug: ["taglio-113", "portal-quadrat"], kind: "Couchtisch", form: "kPortalQ", base: 2490, show: uniItem("kPortalQ","kontrast"), chips: ["kontrast","mastice","cielo","petrolio","ghiaccio"] },
+    { id: "p8", hidden: true, coll: "rund", name: "Trommel", kind: "Beistelltisch", form: "trommel", base: 1490, show: it("trommel","teile",["paprika","cedro"],"n11"), chips: ["mastice","kontrast","cielo","ghiaccio","rosso"] },
+    { id: "p9", name: "Arco 120", stueck: "Arco", series: "Taglio", no: "120", slug: "arco-120", oldSlug: ["taglio-152", "bogen"], kind: "Konsole", form: "bogen", base: 3900, show: uniItem("bogen","cielo"), chips: ["cielo","mastice","kontrast","ghiaccio","rosso"] },
+    { id: "p10", hidden: true, coll: "rund", name: "Welle", kind: "Raumteiler", form: "welle", base: 6900, show: uniItem("welle","kontrast"), chips: ["kontrast","mastice","cielo","ghiaccio","rosso"] },
+    { id: "p11", name: "Scala 120", stueck: "Scala", series: "Taglio", no: "120", slug: "scala-120", oldSlug: ["taglio-151", "stufe"], kind: "Stufenregal", form: "stufe", base: 3600, show: uniItem("stufe","rosso"), chips: ["mastice","kontrast","cielo","ghiaccio","rosso"] },
+    { id: "p12", hidden: true, coll: "rund", name: "Kapsel", kind: "Sitzbank", form: "kapsel", base: 4900, show: it("kapsel","akzent",["cobalto","marina","notte"],"n20"), chips: ["mastice","kontrast","cielo","ghiaccio","rosso"] },
     /* Neue Entwürfe für die Kollektionen „Rund“ und „Atelier“ (11.11.2026), Preise Annahmen */
-    { id: "p16", twin: "p19", focus: true, studio: "bilder/studio/tondo211.jpg", raum: "bilder/raum/tondo211.jpg", coll: "rund", name: "Salotto 115", stueck: "Salotto", series: "Tondo", no: "115", slug: "salotto-115", oldSlug: ["tondo-211", "couchtisch-rund"], kind: "Couchtisch", form: "rundTisch", base: 3590, show: uniItem("rundTisch","salbei"), chips: ["salbei","salvia","kontrast","vanadio","kobalt"] ,
+    { id: "p16", twin: "p19", focus: true, studio: "bilder/studio/tondo211.jpg", raum: "bilder/raum/tondo211.jpg", coll: "rund", name: "Salotto 115", stueck: "Salotto", series: "Tondo", no: "115", slug: "salotto-115", oldSlug: ["tondo-211", "couchtisch-rund"], kind: "Couchtisch", form: "rundTisch", base: 3590, show: uniItem("rundTisch","cielo"), chips: ["cielo","mastice","kontrast","ghiaccio","cobalto"] ,
       options: [{ id: "schublade", label: "Unsichtbare Schublade (Push-to-Open)", short: "Schublade", price: 390 }, { id: "pflanz", label: "Pflanzfeld 30 × 20 cm mit Einsatz", short: "Pflanzfeld", price: 290 }] },
-    { id: "p21", focus: true, studio: "bilder/studio/tondo232.jpg", raum: "bilder/raum/tondo232.jpg", coll: "rund", name: "Mensola 35 / 65 / 85 / 105", stueck: "Mensola", series: "Tondo", no: "85", slug: "mensola-85", oldSlug: ["tondo-231", "wandregal-rund"], kind: "Wandregal", form: "regal85", base: 390, show: uniItem("regal85","salvia"), chips: ["salvia","kontrast","salbei","vanadio","kobalt"],
+    { id: "p21", focus: true, studio: "bilder/studio/tondo232.jpg", raum: "bilder/raum/tondo232.jpg", coll: "rund", name: "Mensola 35 / 65 / 85 / 105", stueck: "Mensola", series: "Tondo", no: "85", slug: "mensola-85", oldSlug: ["tondo-231", "wandregal-rund"], kind: "Wandregal", form: "regal85", base: 390, show: uniItem("regal85","mastice"), chips: ["mastice","kontrast","cielo","ghiaccio","cobalto"],
       sizes: [{ no: "35", label: "35 cm", form: "regal35", base: 250 }, { no: "65", label: "65 cm", form: "regal65", base: 320 }, { no: "85", label: "85 cm", form: "regal85", base: 390 }, { no: "105", label: "105 cm", form: "regal105", base: 460 }],
       options: [{ id: "haken", label: "Haken unten, schwarz, in den Fugen", short: "Haken", price: 60, perPiece: 20, count: { regal35: 2, regal65: 3, regal85: 3, regal105: 3 }, unit: "Haken" }] },   /* Preis je Haken, Anzahl je Länge (Florian 16.11.2026) */
-    { id: "p20", hidden: true, coll: "rund", name: "Rund Pflanzfeld", kind: "Couchtisch mit Pflanzfeld und Schublade", form: "rundPflanz", base: 3990, show: uniItem("rundPflanz","salbei"), chips: ["salbei","salvia","kontrast","vanadio","vermiglio"] },
+    { id: "p20", hidden: true, coll: "rund", name: "Rund Pflanzfeld", kind: "Couchtisch mit Pflanzfeld und Schublade", form: "rundPflanz", base: 3990, show: uniItem("rundPflanz","cielo"), chips: ["cielo","mastice","kontrast","ghiaccio","rosso"] },
     { id: "p17", twin: "p7", focus: true, studio: "bilder/studio/tondo201.jpg", raum: "bilder/raum/tondo201.jpg", coll: "rund", name: "Cubo 35 / 45", stueck: "Cubo", series: "Tondo", no: "35", slug: "cubo-35", oldSlug: ["tondo-201", "rund-kubus"], kind: "Kubus", form: "rundKubus", base: 790, sizes: [{ no: "35", label: "35 cm", form: "rundKubus", base: 790 }, { no: "45", label: "45 cm", form: "rundKubus45", base: 1190 }],
-      options: [{ id: "filz", label: "Sitzauflage Wollfilz 5 mm, rutschfest", short: "Filzauflage", price: 49 }], show: uniItem("rundKubus","vanadio"), chips: ["vanadio","salvia","kontrast","salbei","kobalt"] },
+      options: [{ id: "filz", label: "Sitzauflage Wollfilz 5 mm, rutschfest", short: "Filzauflage", price: 49 }], show: uniItem("rundKubus","ghiaccio"), chips: ["ghiaccio","mastice","kontrast","cielo","cobalto"] },
     /* Partnerstücke Tondo (Florian 14.11.2026, „Ein Möbel, zwei Kanten“), Entwürfe, Preise Annahmen */
-    { id: "p23", hidden: true, coll: "rund", name: "Banco 95", stueck: "Banco", series: "Tondo", no: "95", slug: "banco-95", oldSlug: ["tondo-221"], kind: "Kaffeebar", form: "rundBar", base: 3890, show: uniItem("rundBar","salvia"), chips: ["salvia","kontrast","salbei","vanadio","vermiglio"] },
-    { id: "p24", twin: "p15", focus: true, coll: "rund", name: "Vaso 55 / 45", stueck: "Vaso", series: "Tondo", no: "55", slug: "vaso-55", oldSlug: ["tondo-241"], kind: "Pflanzkübel", form: "rundKuebel", base: 1190, show: uniItem("rundKuebel","salvia"), chips: ["salvia","kontrast","salbei","vanadio","kobalt"],
+    { id: "p23", hidden: true, coll: "rund", name: "Banco 95", stueck: "Banco", series: "Tondo", no: "95", slug: "banco-95", oldSlug: ["tondo-221"], kind: "Kaffeebar", form: "rundBar", base: 3890, show: uniItem("rundBar","mastice"), chips: ["mastice","kontrast","cielo","ghiaccio","rosso"] },
+    { id: "p24", twin: "p15", focus: true, coll: "rund", name: "Vaso 55 / 45", stueck: "Vaso", series: "Tondo", no: "55", slug: "vaso-55", oldSlug: ["tondo-241"], kind: "Pflanzkübel", form: "rundKuebel", base: 1190, show: uniItem("rundKuebel","mastice"), chips: ["mastice","kontrast","cielo","ghiaccio","cobalto"],
       sizes: [{ no: "55", label: "55 cm", form: "rundKuebel", base: 1190 }, { no: "45", label: "45 cm", form: "rundKuebel45", base: 850 }],
       options: [{ id: "einsatz", label: "Herausnehmbarer Pflanzeinsatz", short: "Einsatz", price: 90 }, { id: "ablauf", label: "Wasserablauf mit Füßen, für draußen", short: "Ablauf", price: 90 }] },
     /* Sideboard (Florian 15.11.2026): drei Breiten, Taglio und Tondo als Partner; Nummern 153–155 / 253–255 (Vorschlag), Preise Annahmen */
-    { id: "p25", twin: "p26", focus: true, studio: "bilder/studio/sideboard.jpg", name: "Credenza 110 / 130 / 170", stueck: "Credenza", series: "Taglio", no: "130", slug: "credenza-130", oldSlug: ["taglio-154"], kind: "Sideboard", form: "sbT130", base: 4290, show: uniItem("sbT130","salvia"), chips: ["salvia","kontrast","salbei","vanadio","vermiglio"],
+    { id: "p25", twin: "p26", focus: true, studio: "bilder/studio/sideboard.jpg", name: "Credenza 110 / 130 / 170", stueck: "Credenza", series: "Taglio", no: "130", slug: "credenza-130", oldSlug: ["taglio-154"], kind: "Sideboard", form: "sbT130", base: 4290, show: uniItem("sbT130","mastice"), chips: ["mastice","kontrast","cielo","ghiaccio","rosso"],
       sizes: [{ no: "110", label: "110 cm", form: "sbT110", base: 3690 }, { no: "130", label: "130 cm", form: "sbT130", base: 4290 }, { no: "170", label: "170 cm", form: "sbT170", base: 5190 }] },
-    { id: "p26", twin: "p25", focus: true, studio: "bilder/studio/sideboard-tondo.jpg", coll: "rund", name: "Credenza 115 / 135 / 175", stueck: "Credenza", series: "Tondo", no: "135", slug: "credenza-135", oldSlug: ["tondo-254"], kind: "Sideboard", form: "sbR135", base: 5090, show: uniItem("sbR135","salbei"), chips: ["salbei","salvia","kontrast","vanadio","kobalt"],
+    { id: "p26", twin: "p25", focus: true, studio: "bilder/studio/sideboard-tondo.jpg", coll: "rund", name: "Credenza 115 / 135 / 175", stueck: "Credenza", series: "Tondo", no: "135", slug: "credenza-135", oldSlug: ["tondo-254"], kind: "Sideboard", form: "sbR135", base: 5090, show: uniItem("sbR135","cielo"), chips: ["cielo","mastice","kontrast","ghiaccio","cobalto"],
       sizes: [{ no: "115", label: "115 cm", form: "sbR115", base: 4490 }, { no: "135", label: "135 cm", form: "sbR135", base: 5090 }, { no: "175", label: "175 cm", form: "sbR175", base: 5990 }] },
     /* Nachttisch (Entwurf Florian + Schwester, 15.11.2026): Nummer 103 (Vorschlag, kleine Stücke 10x), Preis Annahme */
-    { id: "p27", focus: true, studio: "bilder/studio/nachttisch.jpg", name: "Comodino 40", stueck: "Comodino", series: "Taglio", no: "40", slug: "comodino-40", oldSlug: ["taglio-103"], kind: "Nachttisch", form: "nacht60", base: 1290, show: uniItem("nacht60","vermiglio"), chips: ["vermiglio","salvia","kontrast","salbei","vanadio"] },
-    { id: "p18", coll: "atelier", name: "Consolle 120", stueck: "Consolle", series: "Atelier", no: "120", slug: "consolle-120", oldSlug: ["atelier-351", "atelier-konsole"], kind: "Konsole / Sideboard", form: "atelier", base: 3900, show: uniItem("atelier","salbei"), chips: ["salvia","kontrast","salbei","vanadio","vermiglio"] }
+    { id: "p27", focus: true, studio: "bilder/studio/nachttisch.jpg", name: "Comodino 40", stueck: "Comodino", series: "Taglio", no: "40", slug: "comodino-40", oldSlug: ["taglio-103"], kind: "Nachttisch", form: "nacht60", base: 1290, show: uniItem("nacht60","rosso"), chips: ["rosso","mastice","kontrast","cielo","ghiaccio"] },
+    { id: "p18", coll: "atelier", name: "Consolle 120", stueck: "Consolle", series: "Atelier", no: "120", slug: "consolle-120", oldSlug: ["atelier-351", "atelier-konsole"], kind: "Konsole / Sideboard", form: "atelier", base: 3900, show: uniItem("atelier","cielo"), chips: ["mastice","kontrast","cielo","ghiaccio","rosso"] }
   ];
   /* Ausgeblendet (Florian, 11.11.2026): Trommel, Welle, Kapsel – mit flachen Fliesen + Viertelstab nicht baubar. Formen bleiben in F, Stücke erscheinen nicht im Shop. */
   PRODUCTS = PRODUCTS.filter(function (p) { return !p.hidden; });
+  if (!STUDIO_FARBEN) PRODUCTS.forEach(function (p) { p.studio = null; });   /* bis die Studio-Bilder in den neuen Farben fertig sind: 3D-Bilder */
   PRODUCTS.forEach(function (p) { if (p.studio) document.querySelectorAll('img[data-pid="' + p.id + '"]').forEach(function (im) { im.src = p.studio; }); });   /* Studio-Bilder sofort, nicht erst nach der 3D-Berechnung */
   /* Kollektionen (Entwurf 11.11.2026). Produkte ohne coll gehören zu „raster“. */
   var COLLS = {
@@ -2272,8 +2340,8 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
       '<div class="chips"></div>';
     var card = { p: p, el: el, img: el.querySelector("img"), edge: el.querySelector("img.edge"), current: p.show, chips: [], cache: {}, edgeCache: {}, photo: !!p.photos };
     cards[p.id] = card;
-    if (p.studio) { p.chips.forEach(function (cid) { card.cache[cid] = p.studio.replace(".jpg", "-" + cid + ".jpg"); }); }   /* Studio-Bild je Karten-Farbe (bilder/studio/<stück>-<farbwelt>.jpg) */
-    if (p.studio && !p.photos) { card.img.src = p.studio; var su = matchUni(p.show); if (su) card.cache[su.id] = p.studio; }   /* Studio-Rendering (Blender) als Kartenbild, 13.11.2026 */
+    if (p.studio && STUDIO_FARBEN) { p.chips.forEach(function (cid) { card.cache[cid] = p.studio.replace(".jpg", "-" + cid + ".jpg"); }); }   /* Studio-Bild je Karten-Farbe (bilder/studio/<stück>-<farbwelt>.jpg) */
+    if (p.studio && !p.photos && STUDIO_FARBEN) { card.img.src = p.studio; var su = matchUni(p.show); if (su) card.cache[su.id] = p.studio; }   /* Studio-Rendering (Blender) als Kartenbild, 13.11.2026 */
     el.querySelector(".prod-pic").addEventListener("click", function () { location.hash = "#/moebel/" + slugOf(p); });
     el.querySelector("h4").addEventListener("click", function () { location.hash = "#/moebel/" + slugOf(p); });
     var box = el.querySelector(".chips");
@@ -2748,7 +2816,7 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
     if (location.hash === "#/projekte") { showOnly("projekte"); window.scrollTo(0, 0); document.title = "Sonderanfertigung & Gewerbe · FMK Furniture by FVG"; var ti = $("pj-tresen"); if (cards.p14 && cards.p14.img.getAttribute("src")) ti.src = cards.p14.img.src; return; }
     if (location.hash === "#/motiv") {   /* Beispiel: Bar mit Initialen */
       showOnly("main"); var pb = PRODUCTS.filter(function (x) { return x.id === "p13"; })[0];
-      var sm = it("bar", "motiv", ["salvia", "nero"], "n11"); var tc = textCells("AB", motifGrid(sm)); sm.motif = { text: "AB", cells: tc || [] };
+      var sm = it("bar", "motiv", ["v_mastice", "v_nero"], "n11"); var tc = textCells("AB", motifGrid(sm)); sm.motif = { text: "AB", cells: tc || [] };
       selectProduct(pb, sm, false, "3d"); location.replace("#/konfigurator"); return;
     }
     if (location.hash === "#/muster") { showOnly("material"); document.title = "Musterbox · FMK Furniture by FVG"; setTimeout(function () { var m = $("muster"); if (m) m.scrollIntoView(); }, 30); return; }
@@ -2844,7 +2912,7 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
     function build() {
       R = new THREE.WebGLRenderer({ antialias: true }); R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); host.appendChild(R.domElement);
       S = Stage(R); G = new THREE.Group(); S.scene.add(G);
-      var tileMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(hex("salvia")).convertSRGBToLinear(), roughness: 0.42 });
+      var tileMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(hex("v_mastice")).convertSRGBToLinear(), roughness: 0.42 });
       coreMat = new THREE.MeshStandardMaterial({ color: ADH.clone(), roughness: 0.95 });
       core = new THREE.Mesh(new THREE.BoxGeometry(L - 0.24, L - 0.12, L - 0.24), coreMat); core.position.y = (L - 0.12) / 2; core.castShadow = core.receiveShadow = true; G.add(core);
       var geoS = new THREE.BoxGeometry(TS, TS, T), geoT = new THREE.BoxGeometry(TS, T, TS);
@@ -3106,7 +3174,7 @@ main > .sec:not(.band):not(.dark) + .sec:not(.band):not(.dark) > .max::before { 
         [it("cBlock","schach",["cotone","caffe"],"n11"), 25, 45],
         [it("rundKubus","uni",["paprika"],"n11"), -130, 70],
         [it("kubus","uni",["nero"],"n20"), 150, 70],
-        [it("bar","uni",["salvia"],"n11"), -250, -40],
+        [it("bar","uni",["v_mastice"],"n11"), -250, -40],
         [it("stufe","teile",["pompelmo","paprika","rubino"],"n11"), 130, -75]
       ].forEach(function (x) { var g = buildGroup(x[0], 8); g.position.set(x[1], 0, x[2]); G.add(g); });
       G.updateMatrixWorld(true);
